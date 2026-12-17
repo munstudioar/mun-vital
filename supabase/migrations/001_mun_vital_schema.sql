@@ -112,6 +112,7 @@ create table if not exists public.workout_sessions (
   unique (user_id, routine_id, session_date)
 );
 create index if not exists workout_sessions_user_date_idx on public.workout_sessions (user_id, session_date desc);
+create index if not exists workout_sessions_routine_idx on public.workout_sessions (routine_id);
 
 -- ---------- exercise_logs --------------------------------------------
 create table if not exists public.exercise_logs (
@@ -133,6 +134,7 @@ create table if not exists public.exercise_logs (
 );
 create index if not exists exercise_logs_session_idx on public.exercise_logs (session_id);
 create index if not exists exercise_logs_user_idx on public.exercise_logs (user_id, done_at);
+create index if not exists exercise_logs_routine_exercise_idx on public.exercise_logs (routine_exercise_id);
 
 -- ---------- fasting_sessions -----------------------------------------
 create table if not exists public.fasting_sessions (
@@ -247,7 +249,9 @@ alter table public.sleep_logs          enable row level security;
 -- profiles: la clave es id
 drop policy if exists "own_select" on public.profiles;
 drop policy if exists "own_update" on public.profiles;
+drop policy if exists "own_insert" on public.profiles;
 create policy "own_select" on public.profiles for select to authenticated using (id = (select auth.uid()));
+create policy "own_insert" on public.profiles for insert to authenticated with check (id = (select auth.uid()));
 create policy "own_update" on public.profiles for update to authenticated
   using (id = (select auth.uid())) with check (id = (select auth.uid()));
 

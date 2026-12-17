@@ -29,10 +29,9 @@ src/pages/              Inicio, Ejercicios, Ayuno, Hidratación, Alimentación, 
 
 - Dirección: **https://munstudioar.github.io/mun-vital/**
 - El código vive en la rama `main`; la app compilada se publica en la rama `gh-pages`.
-- La primera vez que abras la app en un dispositivo te pide **Project URL** y **Publishable key**
-  (Supabase → Project Settings → API Keys). Se guarda en ese dispositivo.
-- Si querés evitar ese paso, el build puede incluir `VITE_SUPABASE_URL` y `VITE_SUPABASE_PUBLISHABLE_KEY`
-  desde un archivo `.env` (la publishable key es pública por diseño; la seguridad la da RLS).
+- El build toma `VITE_SUPABASE_URL` y `VITE_SUPABASE_PUBLISHABLE_KEY` de `.env.production`
+  (la publishable key es pública por diseño; la seguridad la da RLS).
+- Proyecto Supabase: `mun-vital` (dgvythuodhjshzzvvnbv, São Paulo).
 
 **Nunca** uses la clave `service_role` / `sb_secret_` en la app: la pantalla de conexión la rechaza.
 

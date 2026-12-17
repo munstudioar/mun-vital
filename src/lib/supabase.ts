@@ -6,7 +6,7 @@ const stored = (() => { try { return JSON.parse(localStorage.getItem(LS) || 'nul
 const url = (import.meta.env.VITE_SUPABASE_URL as string | undefined) || stored?.url
 const key = (import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined) || stored?.key
 
-export const DEFAULT_URL = 'https://wpdjhdjnudftrbgpyalo.supabase.co'
+export const DEFAULT_URL = 'https://dgvythuodhjshzzvvnbv.supabase.co'
 export const isConfigured = Boolean(url && key)
 
 /** Valida que sea una clave pública (publishable/anon) y nunca una secret/service_role */
