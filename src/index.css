@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --paper: #eeeeec;
+  --ink: #151517;
+}
+
+html, body, #root { min-height: 100%; }
+body {
+  @apply bg-paper text-ink font-sans antialiased;
+  font-feature-settings: 'tnum' 0;
+  -webkit-tap-highlight-color: transparent;
+}
+/* halo de color muy suave en el fondo, como en las referencias */
+body::before {
+  content: '';
+  position: fixed; inset: -20%;
+  z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(40% 35% at 85% 0%, rgba(214, 255, 90, .22), transparent 70%),
+    radial-gradient(35% 30% at 0% 100%, rgba(150, 120, 255, .16), transparent 70%);
+}
+
+.num { font-feature-settings: 'tnum' 1; letter-spacing: -0.03em; font-weight: 300; }
+.label { @apply text-[11px] uppercase tracking-[0.18em] text-ink-mute font-medium; }
+
+/* ---------- Vidrio ---------- */
+.glass {
+  background: rgba(255, 255, 255, .55);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, .75);
+  @apply shadow-glass;
+}
+.glass-dark {
+  background: rgba(255, 255, 255, .16);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, .35);
+}
+
+/* ---------- Orbes de gradiente (una identidad por módulo) ---------- */
+.orb { position: relative; overflow: hidden; isolation: isolate; @apply rounded-orb shadow-orb; }
+.orb::after { /* brillo de borde, vidrio */
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.45), inset 0 18px 40px -20px rgba(255,255,255,.7);
+}
+.orb-lime {
+  background:
+    radial-gradient(70% 60% at 50% 110%, #d4ff1f 0%, rgba(212,255,31,0) 70%),
+    radial-gradient(60% 50% at 50% 70%, #fbff8a 0%, rgba(251,255,138,0) 75%),
+    linear-gradient(180deg, #f7f7f4 0%, #f3f6d8 45%, #e9fb6a 100%);
+}
+.orb-violet {
+  background:
+    radial-gradient(45% 40% at 78% 22%, rgba(255,170,230,.85) 0%, rgba(255,170,230,0) 70%),
+    radial-gradient(60% 55% at 75% 85%, #6a3cff 0%, rgba(106,60,255,0) 70%),
+    linear-gradient(160deg, #c46cf5 0%, #a56df7 45%, #7a55f5 100%);
+  color: #fff;
+}
+.orb-aqua {
+  background:
+    radial-gradient(60% 55% at 70% 30%, #8ff3ff 0%, rgba(143,243,255,0) 70%),
+    radial-gradient(70% 60% at 20% 90%, #1f5bff 0%, rgba(31,91,255,0) 70%),
+    linear-gradient(170deg, #4aa8ff 0%, #2a6cf0 55%, #1b3fb8 100%);
+  color: #fff;
+}
+.orb-coral {
+  background:
+    radial-gradient(45% 40% at 85% 0%, rgba(255,214,160,.9) 0%, rgba(255,214,160,0) 75%),
+    radial-gradient(70% 60% at 50% 100%, #ff4a10 0%, rgba(255,74,16,0) 70%),
+    linear-gradient(180deg, #ff9442 0%, #ff8030 50%, #ff5f1a 100%);
+  color: #fff;
+}
+.orb-indigo {
+  background:
+    radial-gradient(55% 45% at 75% 20%, #b59cff 0%, rgba(181,156,255,0) 70%),
+    radial-gradient(70% 60% at 20% 100%, #ff6fd8 0%, rgba(255,111,216,0) 65%),
+    linear-gradient(165deg, #5b46e8 0%, #2c2090 60%, #160f4f 100%);
+  color: #fff;
+}
+.orb-green {
+  background:
+    radial-gradient(60% 50% at 50% 55%, #5cff8a 0%, rgba(92,255,138,0) 70%),
+    linear-gradient(180deg, #0f2e1a 0%, #155c2e 45%, #0d2414 100%);
+  color: #fff;
+}
+.orb-pearl {
+  background:
+    radial-gradient(60% 50% at 80% 0%, rgba(214,255,90,.55) 0%, transparent 70%),
+    radial-gradient(60% 50% at 0% 100%, rgba(180,160,255,.45) 0%, transparent 70%),
+    linear-gradient(180deg, #fbfbfa 0%, #ececea 100%);
+}
+
+/* ---------- Inputs ---------- */
+.field {
+  @apply w-full rounded-2xl px-4 py-3 text-[15px] text-ink placeholder:text-ink-mute outline-none transition;
+  background: rgba(255,255,255,.7);
+  border: 1px solid rgba(21,21,23,.08);
+}
+.field:focus { border-color: rgba(21,21,23,.35); background: #fff; }
+input[type='time'].field, input[type='date'].field { min-height: 48px; }
+
+/* ---------- Movimiento sutil ---------- */
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise .45s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes breathe { 0%,100% { transform: scale(1); opacity: .9; } 50% { transform: scale(1.06); opacity: 1; } }
+.breathe { animation: breathe 6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .rise, .breathe { animation: none; } }
+
+.scroll-x { overflow-x: auto; scrollbar-width: none; }
+.scroll-x::-webkit-scrollbar { display: none; }
+.pb-safe { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
